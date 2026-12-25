@@ -1,4 +1,4 @@
-"""座温选择器（常温 / 中温 / 高温）."""
+"""座温选择器（常温 / 最低 / 偏低 / 标准 / 偏高 / 最高）."""
 
 from __future__ import annotations
 
@@ -21,10 +21,19 @@ async def async_setup_entry(
 
 
 class JomooSeatTempSelect(JomooEntity, SelectEntity):
-    """座圈温度三档：硬件仅支持 0=常温 / 3=中温 / 5=高温."""
+    """座圈温度六档（SQ9760）：0=常温 / 1=最低 / 2=偏低 / 3=标准 / 4=偏高 / 5=最高."""
 
     _attr_icon = "mdi:thermometer"
     _attr_options = list(SEAT_TEMP_TEXT_REVERSE)
+
+    _LEVEL_COMMAND = {
+        0: "seat_ambient",
+        1: "seat_min",
+        2: "seat_low",
+        3: "seat_std",
+        4: "seat_high",
+        5: "seat_max",
+    }
 
     def __init__(self, coordinator: JomooCoordinator) -> None:
         super().__init__(coordinator, "seat_temp", "座温")
@@ -39,11 +48,7 @@ class JomooSeatTempSelect(JomooEntity, SelectEntity):
     async def async_select_option(self, option: str) -> None:
         level = SEAT_TEMP_TEXT_REVERSE[option]
         await self.coordinator.async_send(
-            {
-                "常温": "seat_ambient",
-                "中温": "seat_low",
-                "高温": "seat_high",
-            }[option],
+            self._LEVEL_COMMAND[level],
             optimistic_key="seat_temp",
             optimistic_value=level,
         )
