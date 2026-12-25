@@ -1,6 +1,6 @@
 {
   "domain": "jomoo_sq9650_ble",
-  "name": "JOMOO Smart Toilet (SQ9650)",
+  "name": "JOMOO Smart Toilet (SQ9760)",
   "bluetooth": [
     {
       "service_uuid": "0000ffe0-0000-1000-8000-00805f9b34fb",
