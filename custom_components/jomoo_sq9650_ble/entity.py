@@ -43,5 +43,5 @@ class JomooEntity(CoordinatorEntity[JomooCoordinator]):
             identifiers={(DOMAIN, self.coordinator.client.address)},
             name=self.coordinator.entry.title,
             manufacturer="JOMOO",
-            model="SQ9650",
+            model="SQ9760",
         )
