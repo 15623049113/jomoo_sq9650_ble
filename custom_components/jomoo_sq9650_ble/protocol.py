@@ -34,10 +34,13 @@ COMMANDS: dict[str, bytes] = {
     "cover_close": _build(51, 0),
     "ring_open": _build(52, 1),
     "ring_close": _build(52, 0),
-    # 座温：硬件只支持 0=常温 / 3=中温 / 5=高温（1、2、4 会被忽略）
+    # 座温：SQ9760 支持 6 档 0=常温 / 1=最低 / 2=偏低 / 3=标准 / 4=偏高 / 5=最高
     "seat_ambient": _build(60, 0),
-    "seat_low": _build(60, 3),
-    "seat_high": _build(60, 5),
+    "seat_min": _build(60, 1),
+    "seat_low": _build(60, 2),
+    "seat_std": _build(60, 3),
+    "seat_high": _build(60, 4),
+    "seat_max": _build(60, 5),
     # 0x40H 双值开关
     "foot_on": _build(0x40, 0x0E, 1),
     "foot_off": _build(0x40, 0x0E, 0),
@@ -57,7 +60,7 @@ COMMANDS: dict[str, bytes] = {
 }
 
 # 座温档位 -> 显示文案
-SEAT_TEMP_TEXT = {0: "常温", 3: "中温", 5: "高温"}
+SEAT_TEMP_TEXT = {0: "常温", 1: "最低", 2: "偏低", 3: "标准", 4: "偏高", 5: "最高"}
 SEAT_TEMP_TEXT_REVERSE = {v: k for k, v in SEAT_TEMP_TEXT.items()}
 
 WORK_STATE_TEXT = {
